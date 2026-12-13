@@ -3,35 +3,39 @@
    a Primaris jump-pack squad follows on the inside lane. Pauses off-screen; reduced motion shows a static frame. */
 (function(){
   var root=document.querySelector('.loopc');if(!root)return;
-  var svg=root.querySelector('svg'),PI=Math.PI,LAP=20,STATIC_T=14.2,NOSE=0.78,HW=262,MW=118,TRAIL=0.085;
+  var svg=root.querySelector('svg'),PI=Math.PI,LAP=20,STATIC_T=14.2,TRAIL=0.085;
   var O=root.querySelector('.lplane[data-lane=outside]'),I=root.querySelector('.lplane[data-lane=inside]');
   var LO=O.getTotalLength(),LI=I.getTotalLength();
   var ATS=JSON.parse(root.getAttribute('data-ats'));
   var bays=[].slice.call(root.querySelectorAll('.lpbay')),sts=[].slice.call(root.querySelectorAll('.lpst'));
-  var hawk=root.querySelector('.lphawk'),hN=hawk.querySelector('.hN'),hM=hawk.querySelector('.hM'),hS=hawk.querySelector('.hS');
+  var hawk=root.querySelector('.lphawk'),hP=hawk.querySelector('.hP'),hB=hawk.querySelector('.hB'),hS=hawk.querySelector('.hS'),bankR=hawk.querySelector('.bank');
   var trailH=root.querySelector('.lptrail.o'),trailM=root.querySelector('.lptrail.i');
   var mar=[].slice.call(root.querySelectorAll('.lpmar'));
-  /* sample the outside lane: position + heading, with hysteresis on sprite mirroring so it never flips upside down */
-  var N=900,PT=[],i,k;
+  var N=900,PT=[],i;
   for(i=0;i<N;i++){var a=O.getPointAtLength(LO*i/N),b=O.getPointAtLength(LO*((i+3)%N)/N),c=O.getPointAtLength(LO*((i-3+N)%N)/N);PT.push({x:a.x,y:a.y,hd:Math.atan2(b.y-c.y,b.x-c.x)});}
-  var mir=new Array(N),st=Math.cos(PT[0].hd)<0;
-  for(k=0;k<2*N;k++){i=k%N;var cs=Math.cos(PT[i].hd);if(cs>0.6)st=false;else if(cs<-0.6)st=true;mir[i]=st?1:0;}
-  var MIX=new Array(N),W=10;for(i=0;i<N;i++){var s=0;for(k=-W;k<=W;k++)s+=mir[(i+k+N)%N];MIX[i]=s/(2*W+1);}
   function lerpA(a,b,f){var d=b-a;while(d>PI)d-=2*PI;while(d<-PI)d+=2*PI;return a+d*f;}
+  function dA(a,b){var d=b-a;while(d>PI)d-=2*PI;while(d<-PI)d+=2*PI;return d;}
   function at(u){u=((u%1)+1)%1;var f=u*N,i0=Math.floor(f)%N,i1=(i0+1)%N,r=f-Math.floor(f),p=PT[i0],q=PT[i1];
-    return{x:p.x+(q.x-p.x)*r,y:p.y+(q.y-p.y)*r,hd:lerpA(p.hd,q.hd,r),m:MIX[i0]+(MIX[i1]-MIX[i0])*r};}
+    return{x:p.x+(q.x-p.x)*r,y:p.y+(q.y-p.y)*r,hd:lerpA(p.hd,q.hd,r)};}
   var D=180/PI,active=-1,pin=-1,pinT=0;
   function setActive(n){if(n===active)return;active=n;
     bays.forEach(function(b,j){if(j===n)b.setAttribute('data-lit','');else b.removeAttribute('data-lit');});
     sts.forEach(function(s,j){if(j===n){s.setAttribute('data-lit','');s.setAttribute('aria-current','step');}else{s.removeAttribute('data-lit');s.removeAttribute('aria-current');}});}
   function render(t){
-    var u=(t/LAP)%1,s=at(u),bob=Math.sin(t*1.7)*4,bank=Math.max(-0.14,Math.min(0.14,(at(u+0.006).hd-s.hd)*1.1));
-    var gN='rotate('+((s.hd-NOSE+bank*0.5)*D).toFixed(2)+')',gM='rotate('+((s.hd-PI+NOSE-bank*0.5)*D).toFixed(2)+') scale(-1 1)';
+    var u=(t/LAP)%1,s=at(u);
+    /* turn rate -> bank, smoothed over a short look-ahead/behind window */
+    var tr=dA(at(u-0.012).hd,at(u+0.012).hd)/0.024/(2*PI),bank=Math.max(-1,Math.min(1,tr*0.55));
+    var alt=0.5+0.5*Math.sin(2*PI*t/(LAP/2)),sc=0.93+0.13*alt,bob=Math.sin(t*1.9)*3;
+    var rot=((s.hd+PI/2)*D).toFixed(2),sx=(sc*(1-0.08*Math.abs(bank))).toFixed(3);
     hawk.setAttribute('transform','translate('+s.x.toFixed(1)+' '+(s.y+bob).toFixed(1)+')');
-    hN.setAttribute('transform',gN);hM.setAttribute('transform',gM);
-    hN.style.opacity=(1-s.m).toFixed(3);hM.style.opacity=s.m.toFixed(3);
-    hS.setAttribute('transform','translate(26 42) '+(s.m>0.5?gM:gN));
-    trailH.style.strokeDashoffset=(-(u*LO-330)).toFixed(1);
+    hP.setAttribute('transform','rotate('+rot+')');
+    hB.setAttribute('transform','scale('+sx+' '+sc.toFixed(3)+')');
+    bankR.setAttribute('opacity',(Math.abs(bank)*0.5).toFixed(3));
+    bankR.setAttribute('transform',bank<0?'scale(-1 1)':'');
+    var so=1+alt*0.8;
+    hS.setAttribute('transform','translate('+(70*so).toFixed(1)+' '+(105*so).toFixed(1)+') rotate('+rot+') scale('+(sc*0.82*(1-0.08*Math.abs(bank))).toFixed(3)+' '+(sc*0.82).toFixed(3)+')');
+    hS.style.opacity=(0.95-0.35*alt).toFixed(3);
+    trailH.style.strokeDashoffset=(-(u*LO-430)).toFixed(1);
     /* squad on the inside lane, trailing the Stormhawk */
     var um=u-TRAIL;
     mar.forEach(function(m,j){var L=((um*LI-j*84)%LI+LI)%LI,p=I.getPointAtLength(L),q=I.getPointAtLength((L+8)%LI),hd=Math.atan2(q.y-p.y,q.x-p.x);
@@ -42,7 +46,7 @@
     /* the last station passed lights up (unless a station was tapped) */
     var n=0,best=9;ATS.forEach(function(a,j){var d=((u-a)%1+1)%1;if(d<best){best=d;n=j;}});
     if(pin>=0&&performance.now()<pinT)n=pin;else pin=-1;
-    setActive(n);root.__state={t:t,u:u,active:n,mirror:s.m,lap:LAP};
+    setActive(n);root.__state={t:t,u:u,active:n,bank:bank,alt:alt,lap:LAP};
   }
   function tap(j){pin=j;pinT=performance.now()+5000;active=-1;render(T);}
   bays.concat(sts).forEach(function(el){var j=+el.getAttribute('data-i');el.addEventListener('click',function(){tap(j);});

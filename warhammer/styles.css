@@ -191,11 +191,17 @@ p+p{margin-top:12px}
 
 /* ===== Play-loop circuit (tall racetrack, Mattel Hot Wheels/Barbie homage) ===== */
 .loopc{position:relative;width:min(560px,100vw - 8px);margin:18px auto 0;aspect-ratio:1290/1900;container-type:inline-size}
-.loopc:before{content:"";position:absolute;inset:9% 6%;background:url(assets/orb/storm.webp) 50% 50%/cover;opacity:.42;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 78%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 78%);pointer-events:none}
 .loopc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lpbay{cursor:pointer;outline:none}.lpbay rect{fill:#ffe39a;opacity:0;transition:opacity .5s ease}.lpbay[data-lit] rect{opacity:.85}
+.lpbay{cursor:pointer;outline:none}.lpbay .lit{opacity:0;transition:opacity .5s ease}.lpbay[data-lit] .lit{opacity:1}
+.lpbay image{transition:transform .5s ease;transform-box:fill-box;transform-origin:50% 80%}.lpbay[data-lit] image{transform:scale(1.05)}
 .lpbay circle{fill:#0d1630;stroke:#f3d27a;stroke-width:6;transition:fill .4s ease}.lpbay[data-lit] circle{fill:#f3c64e;stroke:#fff8e0}
-.lpbay text{fill:#fff;font:700 54px Cinzel,Georgia,serif;text-anchor:middle;pointer-events:none}.lpbay[data-lit] text{fill:#1a1006}
+.lpbay text{fill:#fff;font:700 52px Cinzel,Georgia,serif;text-anchor:middle;pointer-events:none}.lpbay[data-lit] text{fill:#1a1006}
+.loopc svg{filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.lpfire{mix-blend-mode:screen;transform-box:fill-box;transform-origin:center;animation:lpflk 1.6s ease-in-out infinite alternate}
+@keyframes lpflk{0%{opacity:.55;transform:scale(.9)}50%{opacity:.95;transform:scale(1.06)}100%{opacity:.7;transform:scale(.96)}}
+.plume path{transform-box:fill-box;transform-origin:50% 0;animation:lpplm .14s linear infinite alternate}
+@keyframes lpplm{from{transform:scaleY(.82)}to{transform:scaleY(1.08)}}
+@media (prefers-reduced-motion:reduce){.lpfire,.plume path{animation:none}}
 .lpbay:focus-visible circle{stroke:#fff;stroke-width:10}
 .lpstations{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none}
 .lpst{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1.6cqw;translate:0 -50%;text-align:center;cursor:pointer;pointer-events:auto;outline:none}
