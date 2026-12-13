@@ -218,3 +218,69 @@ p+p{margin-top:12px}
 .lpground,.lpfx{-webkit-mask-composite:source-in;mask-composite:intersect}
 .lpground{inset:0 auto 0 50%;translate:-50% 0;width:max(100%,min(1240px,100vw - 32px))}
 @media (max-width:760px){.lpground{width:100vw}}
+
+/* ===== Station vignettes: four equal animated product scenes above the label boxes ===== */
+.lpst>.lppic{position:absolute;left:50%;bottom:calc(100% + 2.4cqw);translate:-50% 0;width:23cqw;height:23cqw;display:block;overflow:visible}
+.lpst[data-lit] .lppic img{transform:none}
+.vg{position:absolute;inset:0;container-type:size;pointer-events:none}
+.vg img{position:absolute;display:block;max-width:none;max-height:none;height:auto;filter:drop-shadow(0 .8cqw 1cqw rgba(0,0,0,.65))}
+.vg i{position:absolute;display:block;pointer-events:none}
+/* 1 - open packs */
+.vg1 .vp{width:46cqw;left:27cqw;bottom:0}
+.vg1 .vtop{position:absolute;left:27cqw;bottom:0;width:46cqw;height:100cqw;overflow:hidden;clip-path:inset(0 0 89.4% 0);animation:v1top 6s ease-in-out infinite}
+.vg1 .vtop .vp{position:absolute;left:0;bottom:0}
+.vg1 .vc{width:36cqw;left:32cqw;bottom:24cqw;transform-origin:50% 100%}
+.vg1 .c0{z-index:1;animation:v1c0 6s ease-in-out infinite}
+.vg1 .c1{z-index:3;animation:v1c1 6s ease-in-out infinite}
+.vg1 .c2{z-index:2;animation:v1c2 6s ease-in-out infinite}
+.vg1 .vp{z-index:4}.vg1 .vtop{z-index:5}
+.vg1 .vflash{z-index:6;left:22cqw;bottom:70cqw;width:56cqw;height:30cqw;border-radius:50%;background:radial-gradient(ellipse,#fff8dc 0,rgba(255,210,110,.7) 35%,rgba(255,170,40,0) 72%);opacity:0;animation:v1flash 6s ease-out infinite}
+@keyframes v1top{0%,14%{transform:none;opacity:1}26%{transform:translate(10cqw,-16cqw) rotate(24deg);opacity:1}34%,90%{transform:translate(16cqw,-26cqw) rotate(40deg);opacity:0}100%{opacity:0}}
+@keyframes v1c0{0%,20%{transform:translateY(40cqw) rotate(0) scale(.8);opacity:0}27%{opacity:1}42%,84%{transform:translate(-17cqw,-24cqw) rotate(-17deg) scale(1);opacity:1}94%,100%{transform:translateY(40cqw) scale(.8);opacity:0}}
+@keyframes v1c1{0%,22%{transform:translateY(40cqw) scale(.8);opacity:0}29%{opacity:1}44%,84%{transform:translate(0,-31cqw) scale(1.04);opacity:1}94%,100%{transform:translateY(40cqw) scale(.8);opacity:0}}
+@keyframes v1c2{0%,24%{transform:translateY(40cqw) rotate(0) scale(.8);opacity:0}31%{opacity:1}46%,84%{transform:translate(17cqw,-24cqw) rotate(17deg) scale(1);opacity:1}94%,100%{transform:translateY(40cqw) scale(.8);opacity:0}}
+@keyframes v1flash{0%,20%{opacity:0;transform:scale(.4)}26%{opacity:1;transform:scale(1)}38%,100%{opacity:0;transform:scale(1.3)}}
+/* 2 - build a deck */
+.vg2 .vd{width:56cqw;left:42cqw;bottom:0;z-index:2}
+.vg2 .vk{width:30cqw;z-index:3}
+.vg2 .k0{animation:v2k0 6s ease-in-out infinite}
+.vg2 .k1{animation:v2k1 6s ease-in-out infinite}
+.vg2 .k2{animation:v2k2 6s ease-in-out infinite}
+@keyframes v2k0{0%,4%{left:-30cqw;bottom:6cqw;transform:rotate(-18deg);opacity:0}10%{opacity:1}26%{left:14cqw;bottom:10cqw;transform:rotate(-10deg);opacity:1}40%,88%{left:50cqw;bottom:4cqw;transform:rotate(-3deg) scale(.86);opacity:1}96%,100%{left:50cqw;bottom:4cqw;transform:rotate(-3deg) scale(.86);opacity:0}}
+@keyframes v2k1{0%,24%{left:-30cqw;bottom:2cqw;transform:rotate(-14deg);opacity:0}30%{opacity:1}44%{left:16cqw;bottom:6cqw;transform:rotate(-7deg);opacity:1}58%,88%{left:53cqw;bottom:3cqw;transform:rotate(0) scale(.86);opacity:1}96%,100%{left:53cqw;bottom:3cqw;transform:scale(.86);opacity:0}}
+@keyframes v2k2{0%,44%{left:-30cqw;bottom:8cqw;transform:rotate(-20deg);opacity:0}50%{opacity:1}62%{left:14cqw;bottom:12cqw;transform:rotate(-12deg);opacity:1}76%,88%{left:56cqw;bottom:5cqw;transform:rotate(2deg) scale(.86);opacity:1}96%,100%{left:56cqw;bottom:5cqw;transform:scale(.86);opacity:0}}
+/* 3 - compete weekly */
+.vg3 .vmat{position:absolute;left:2cqw;right:2cqw;bottom:0;height:46cqw;border-radius:3cqw;background:radial-gradient(ellipse at 50% 40%,#2a3146,#141826 70%);border:.6cqw solid #b8913f;box-shadow:0 1cqw 2cqw rgba(0,0,0,.6),inset 0 0 3cqw rgba(0,0,0,.6)}
+.vg3 .vmat:before{content:"";position:absolute;inset:3cqw;border:.4cqw solid rgba(226,189,99,.35);border-radius:2cqw}
+.vg3 .vm{width:34cqw;bottom:8cqw;z-index:2}
+.vg3 .m1{animation:v3m1 5s ease-in-out infinite}
+.vg3 .m2{animation:v3m2 5s ease-in-out infinite}
+.vg3 .vclash{z-index:4;left:50%;top:38%;width:40cqw;height:40cqw;margin:-20cqw 0 0 -20cqw;background:radial-gradient(circle,#fff 0,#ffe08a 25%,rgba(255,120,30,.7) 50%,rgba(255,80,0,0) 72%);opacity:0;animation:v3clash 5s ease-out infinite}
+.vg3 .vring{z-index:3;left:50%;top:38%;width:30cqw;height:30cqw;margin:-15cqw 0 0 -15cqw;border-radius:50%;border:1.2cqw solid rgba(255,226,150,.9);opacity:0;animation:v3ring 5s ease-out infinite}
+@keyframes v3m1{0%,8%{left:-6cqw;transform:rotate(-16deg)}30%{left:24cqw;transform:rotate(-6deg)}40%{left:18cqw;transform:rotate(-12deg)}52%,80%{left:20cqw;transform:rotate(-9deg)}94%,100%{left:-6cqw;transform:rotate(-16deg)}}
+@keyframes v3m2{0%,8%{left:72cqw;transform:rotate(16deg)}30%{left:42cqw;transform:rotate(6deg)}40%{left:48cqw;transform:rotate(12deg)}52%,80%{left:46cqw;transform:rotate(9deg)}94%,100%{left:72cqw;transform:rotate(16deg)}}
+@keyframes v3clash{0%,28%{opacity:0;transform:scale(.3)}33%{opacity:1;transform:scale(1)}46%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes v3ring{0%,30%{opacity:0;transform:scale(.3)}34%{opacity:.9;transform:scale(.6)}52%,100%{opacity:0;transform:scale(2.2)}}
+/* 4 - chase next set */
+.vg4 .vglow{left:50%;top:52%;width:110cqw;height:110cqw;margin:-55cqw 0 0 -55cqw;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.85) 0,rgba(230,160,60,.45) 35%,rgba(200,110,20,0) 70%);animation:v4glow 4.5s ease-in-out infinite}
+.vg4 .vrays{left:50%;top:52%;width:120cqw;height:120cqw;margin:-60cqw 0 0 -60cqw;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,220,140,.28) 0deg 8deg,transparent 8deg 30deg);-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 68%);mask-image:radial-gradient(circle,#000 20%,transparent 68%);animation:v4rays 18s linear infinite}
+.vg4 .vbox{position:absolute;left:3cqw;bottom:0;width:94cqw;z-index:2;animation:v4box 4.5s ease-in-out infinite}
+.vg4 .vbx{position:relative;width:100%;left:auto;bottom:auto}
+.vg4 .vbox{overflow:hidden;border-radius:2cqw}
+.vg4 .vshine{inset:0;overflow:hidden;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);mix-blend-mode:screen;animation:v4shine 4.5s ease-in-out infinite;-webkit-mask-image:linear-gradient(#000,#000);border-radius:2cqw}
+.vg4 .vsp{z-index:3;width:5cqw;height:5cqw;border-radius:50%;background:radial-gradient(circle,#fff,#ffd36a 50%,transparent 72%);animation:v4sp 4.5s ease-in-out infinite}
+.vg4 .s0{left:8cqw;top:18cqw}.vg4 .s1{right:6cqw;top:30cqw;animation-delay:-1.2s}.vg4 .s2{left:16cqw;bottom:8cqw;animation-delay:-2.3s}.vg4 .s3{right:14cqw;bottom:4cqw;animation-delay:-3.1s}
+@keyframes v4glow{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes v4rays{to{transform:rotate(360deg)}}
+@keyframes v4box{0%,100%{transform:translateY(0) scale(.97)}50%{transform:translateY(-4cqw) scale(1.03)}}
+@keyframes v4shine{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+@keyframes v4sp{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){
+ .vg *,.vg *:before{animation:none!important}
+ .vg1 .vtop{opacity:0}.vg1 .vflash{opacity:0}
+ .vg1 .c0{transform:translate(-17cqw,-24cqw) rotate(-17deg)}.vg1 .c1{transform:translate(0,-31cqw) scale(1.04)}.vg1 .c2{transform:translate(17cqw,-24cqw) rotate(17deg)}
+ .vg2 .k0{left:8cqw;bottom:8cqw;transform:rotate(-12deg)}.vg2 .k1{left:30cqw;bottom:5cqw;transform:rotate(-6deg)}.vg2 .k2{left:53cqw;bottom:4cqw;transform:scale(.86)}
+ .vg3 .m1{left:20cqw;transform:rotate(-9deg)}.vg3 .m2{left:46cqw;transform:rotate(9deg)}
+ .vg4 .vsp{opacity:.8}
+}
+.lpstations{z-index:3} /* keep battlefield smoke/blasts behind the station vignettes */
