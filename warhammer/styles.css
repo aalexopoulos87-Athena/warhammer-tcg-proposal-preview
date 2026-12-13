@@ -196,7 +196,6 @@ p+p{margin-top:12px}
 .lpbay image{transition:transform .5s ease;transform-box:fill-box;transform-origin:50% 80%}.lpbay[data-lit] image{transform:scale(1.05)}
 .lpbay circle{fill:#0d1630;stroke:#f3d27a;stroke-width:6;transition:fill .4s ease}.lpbay[data-lit] circle{fill:#f3c64e;stroke:#fff8e0}
 .lpbay text{fill:#fff;font:700 52px Cinzel,Georgia,serif;text-anchor:middle;pointer-events:none}.lpbay[data-lit] text{fill:#1a1006}
-.loopc svg{filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
 .lpfire{mix-blend-mode:screen;transform-box:fill-box;transform-origin:center;animation:lpflk 1.6s ease-in-out infinite alternate}
 @keyframes lpflk{0%{opacity:.55;transform:scale(.9)}50%{opacity:.95;transform:scale(1.06)}100%{opacity:.7;transform:scale(.96)}}
 .plume path{transform-box:fill-box;transform-origin:50% 0;animation:lpplm .14s linear infinite alternate}
@@ -213,3 +212,6 @@ p+p{margin-top:12px}
 .lpst[data-lit]>span{background:linear-gradient(180deg,#fff6d8,#ffe39a);box-shadow:0 0 0 4px rgba(243,198,78,.55),0 8px 26px -6px rgba(255,170,40,.8)}
 .lpst:focus-visible>span{outline:2px solid var(--gold2);outline-offset:2px}
 @media (max-width:760px){.loopc{margin-top:10px}.lpst b{width:20px;height:20px;font-size:11px}.lpst>span{padding:5px 8px 7px}}
+.lpground,.lpfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,rgba(0,0,0,.6) 78%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,rgba(0,0,0,.6) 78%,transparent 100%)}
+.lpground{background:radial-gradient(ellipse 34% 32% at 50% 50%,rgba(5,4,4,.6),rgba(5,4,4,.38) 60%,rgba(5,4,4,0) 100%),url(assets/bf/battlefield.webp) 50% 50%/cover}
+.lpfx{display:block}
