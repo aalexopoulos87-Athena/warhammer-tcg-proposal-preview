@@ -6,4 +6,3 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!lb.hidden){lb.hi
 const links=[...document.querySelectorAll('.nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&so.observe(s));
 if(location.search.includes('static'))document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));})();
-(()=>{const bf=document.querySelector('.bf');if(!bf)return;const o=new IntersectionObserver(es=>es.forEach(e=>bf.classList.toggle('paused',!e.isIntersecting)),{threshold:0});o.observe(bf);})();
