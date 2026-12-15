@@ -16,7 +16,7 @@
   <nav class="nav" aria-label="Sections"><a href="#why">Why us</a><a href="#record">Track record</a><a href="#launch">Why this launch</a><a href="#lineup">The lineup</a><a href="#ask">The ask</a></nav>
 </div></header>
 <main id="main">
-<section id="cover" class="cover">
+<section data-track="Cover" id="cover" class="cover">
   <div class="coverbg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="coverhead">
@@ -42,7 +42,7 @@
 </section>
 
 
-<section class="orb" id="battle" aria-label="Animated play loop: an Ultramarines Stormhawk Interceptor and a Primaris jump-pack Space Marine squad fly over a Warhammer 40,000 battlefield past four strongholds: open packs, build a deck, compete weekly, chase the next set">
+<section data-track="Play loop" class="orb" id="battle" aria-label="Animated play loop: an Ultramarines Stormhawk Interceptor and a Primaris jump-pack Space Marine squad fly over a Warhammer 40,000 battlefield past four strongholds: open packs, build a deck, compete weekly, chase the next set">
   <div class="wrap">
     <div class="orbhead"><p class="eyebrow">The play loop &middot; Stormhawk air cover</p><h2>Every new set launches another sortie</h2><p>An Ultramarines <b>Stormhawk Interceptor</b> flies the loop that keeps players coming back over a burning battlefield, with a <b>Primaris jump-pack squad</b> in its wake. It passes four strongholds &mdash; Ultramarines, Astra Militarum, Black Legion and Tyranid &mdash; one for each step: open packs, build a deck, compete weekly, chase the next set. Tap any stronghold or card.</p></div>
   </div>
@@ -53,7 +53,7 @@
   </div>
 </section>
 
-<section id="why" class="sec"><div class="wrap">
+<section data-track="Why us" id="why" class="sec"><div class="wrap">
   <div class="sechead"><span class="secno">01</span><span>Who we are</span><span class="secr">Why Games Workshop should work with us</span></div>
   <h2 class="reveal">Who we are, and why Games Workshop should work with us</h2>
   <p class="lede reveal">Games Workshop already owns one of the most recognisable universes in hobby gaming. A trading card game turns that recognition into something people collect, learn, trade and compete in every week, and it only works when <b>game design, card production, organized play and retail pull-through run as one system</b>. Chase Card Holdings and Learn2Spiel are that system: one team that has designed, produced, distributed, organized and sold trading card games for some of the biggest licensors in the business.</p>
@@ -70,7 +70,7 @@
   <div class="leads"><div class="lead reveal"><h4>Alexander Alexopoulos</h4><span>CEO</span><p>Organized play leader across Chase Card Holdings and Jasco Games; manufacturing and production; led development and launch of licensed tabletop products.</p></div><div class="lead reveal"><h4>Jason Hawronsky</h4><span>Former owner, Jasco Games (UniVersus)</span><p>Publisher behind the licensed titles in our track record.</p></div><div class="lead reveal"><h4>Ridge Kiley</h4><span>Game design</span><p>Creator of the Alpha Clash TCG.</p></div><div class="lead reveal"><h4>Garett Kiley</h4><span>Operations</span><p>Operations and delivery.</p></div><div class="lead reveal"><h4>John Grams</h4><span>Advisor</span><p>Former VP, Asmodee and Fantasy Flight Games; mass-market retail and global distribution.</p></div><div class="lead reveal"><h4>Louis Castle</h4><span>Advisor</span><p>Founder of Westwood Studios.</p></div></div>
 </div></section>
 
-<section id="record" class="sec alt"><div class="wrap">
+<section data-track="Track record" id="record" class="sec alt"><div class="wrap">
   <div class="sechead"><span class="secno">02</span><span>Track record</span><span class="secr">What we have delivered for partners</span></div>
   <h2 class="reveal">What we have delivered for other companies</h2>
   <p class="reveal">Every program below was run by members of our team for the partners named, across publishers, anime studios and licensors, and retailers.</p>
@@ -93,7 +93,7 @@
    </div></div>
 </div></section>
 
-<section id="launch" class="sec"><div class="wrap">
+<section data-track="Why this launch" id="launch" class="sec"><div class="wrap">
   <div class="sechead"><span class="secno">03</span><span>Why this launch</span><span class="secr">Why Warhammer 40,000, why a TCG</span></div>
   <div class="launch">
     <div>
@@ -110,7 +110,7 @@
   </div>
 </div></section>
 
-<section id="lineup" class="sec alt"><div class="wrap">
+<section data-track="The lineup" id="lineup" class="sec alt"><div class="wrap">
   <div class="sechead"><span class="secno">04</span><span>The lineup</span><span class="secr">Product architecture &amp; gameplay specs</span></div>
   <h2 class="reveal">The lineup: one engine, eight armies</h2>
   <p class="reveal">Built on Godpack’s proven Clash System, the same core loop, card anatomy, character-card architecture and rarity ladder as our other licensed TCG pitches, rebuilt for war. Every card shown is a concept, and every number is a placeholder for playtesting.</p>
@@ -233,7 +233,7 @@
   </div>
 </div></section>
 
-<section id="ask" class="sec"><div class="wrap">
+<section data-track="The ask" id="ask" class="sec"><div class="wrap">
   <div class="sechead"><span class="secno">05</span><span>The ask</span><span class="secr">Licensing terms, roadmap &amp; next steps</span></div>
   <h2 class="reveal">The licensing ask</h2>
   <p class="lede reveal">We ask Games Workshop for a license to build the Warhammer 40,000 Trading Card Game together, starting with Set 1: Grimdark Dawn, then grow it into a long-running quarterly line.</p>
@@ -261,4 +261,159 @@
 <div class="lb" id="lb" hidden><button class="lbx" aria-label="Close">×</button><img alt=""></div>
 <script src="app.js" defer></script>
 <script src="loop.js" defer></script>
+<style id="w40k-gate-css">
+.w40k-locked body,.w40k-locked{overflow:hidden!important}
+html.w40k-locked body>main,html.w40k-locked body>footer,html.w40k-locked body>header{filter:blur(9px);transition:filter .35s ease}
+#w40k-gate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,4,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#w40k-gate[hidden]{display:none}
+#w40k-gate .w40k-card{position:relative;width:100%;max-width:440px;background:linear-gradient(160deg,#241a12 0%,#141012 55%,#2a0d0f 100%);color:#fff;border-radius:14px;padding:34px 32px 28px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(226,189,99,.55);overflow:hidden;font-family:BSC,system-ui,sans-serif}
+#w40k-gate .w40k-card:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#8c5e1a,#e2bd63,#b3121b)}
+#w40k-gate .w40k-logo{display:block;margin:2px auto 12px;text-align:center;font-size:40px;line-height:1;color:#e2bd63;text-shadow:0 0 18px rgba(226,189,99,.45)}
+#w40k-gate .w40k-eyebrow{margin:0;text-align:center;font:700 11px "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e2bd63}
+#w40k-gate h2.w40k-title{display:block;margin:6px 0 4px;text-align:center;font:700 30px/1.1 Cinzel,serif;letter-spacing:.03em;color:#fff}
+#w40k-gate h2.w40k-title i{display:block;font-style:normal;color:#e2bd63;font-size:.62em;letter-spacing:.06em;margin-top:6px}
+#w40k-gate .w40k-sub{margin:8px 0 18px;text-align:center;font:400 14px/1.45 Inter,system-ui,sans-serif;color:#e6dcc8}
+#w40k-gate label.w40k-field{display:block;margin:0 0 12px}
+#w40k-gate label.w40k-field span{display:block;margin:0 0 6px;font:700 11px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e2bd63}
+#w40k-gate input[type=email]{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:8px;border:1.5px solid rgba(226,189,99,.7);background:#fff;color:#0b0909;font:500 16px Inter,system-ui,sans-serif;outline:none}
+#w40k-gate input[type=email]:focus{border-color:#e2bd63;box-shadow:0 0 0 3px rgba(226,189,99,.35)}
+#w40k-gate label.w40k-consent{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font:400 12.5px/1.45 Inter,system-ui,sans-serif;color:#e6dcc8;cursor:pointer}
+#w40k-gate label.w40k-consent input{margin:2px 0 0;width:17px;height:17px;accent-color:#e2bd63;flex:none}
+#w40k-gate .w40k-err{min-height:18px;margin:0 0 10px;font:600 13px Inter,system-ui,sans-serif;color:#FFB3B3}
+#w40k-gate button.w40k-btn{width:100%;padding:13px 16px;border:0;border-radius:8px;background:linear-gradient(90deg,#e2bd63,#c9952f);color:#0b0909;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 20px rgba(226,189,99,.3)}
+#w40k-gate button.w40k-btn:hover{filter:brightness(1.08)}
+#w40k-gate .w40k-foot{margin:14px 0 0;text-align:center;font:600 10.5px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b7ab97}
+@media (max-width:480px){#w40k-gate .w40k-card{padding:28px 20px 22px}#w40k-gate h2.w40k-title{font-size:25px}}
+</style>
+<div id="w40k-gate" role="dialog" aria-modal="true" aria-labelledby="w40k-gate-title" hidden>
+  <div class="w40k-card">
+    <div class="w40k-logo" aria-hidden="true">&#10016;</div>
+    <p class="w40k-eyebrow">Private proposal</p>
+    <h2 class="w40k-title" id="w40k-gate-title">Warhammer 40,000 Trading Card Game<i>Proposal for Games Workshop</i></h2>
+    <p class="w40k-sub">Enter your email to read the proposal.</p>
+    <form id="w40k-gate-form" novalidate>
+      <label class="w40k-field"><span>Email address</span><input type="email" name="email" inputmode="email" autocomplete="email" maxlength="254" required></label>
+      <label class="w40k-consent"><input type="checkbox" name="consent" required><span>I agree that my email address and reading activity on this proposal may be recorded, so Godpack Games can follow up.</span></label>
+      <p class="w40k-err" role="alert" aria-live="polite"></p>
+      <button class="w40k-btn" type="submit">Agree and enter</button>
+    </form>
+    <p class="w40k-foot">Chase Card Holdings &middot; Confidential</p>
+  </div>
+</div>
+<script id="w40k-gate-js">
+(function(){
+  var TOPIC='w40k-35a103417c4bca44cf000f6980d08492', PK='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA+W9p2sEKRpPWS2MlmtfQMIOgV90A+WWH3vqgq9sH5nCIas0/k5txoF+pPmKE7QyKYvH0TYB9kw+3hxwCI14tb9sr+mftDGHs9eEo9C7giprNdKjI4GnkdjQ4oB+sUcnR41gTHY+mD1AiaE7rKHT8yJCkg0mDnFLmVVU3/rWarSdSTjTFxbxnrSKIJHxH+0B8YhY7qBuzCY0aN1PukeFKA1PFGwkX2fKyepawxyMez6vB2OtKZht1WWWVFAiFvOGmfc5QF3i1QKnZDqvJ4mtpxY1e2oGqIT1nVDqMutd3WbVa3TQmNpqCqCqBHBAGZeC3qApSRYv4wFntPoXrLLacYQIDAQAB';
+  var ENDPOINT='https://ntfy.sh/'+TOPIC, HEARTBEAT_MS=60000;
+  var KEY_EMAIL='w40k_email';
+  var root=document.documentElement, gate=document.getElementById('w40k-gate');
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  function uuid(){try{return crypto.randomUUID();}catch(e){return 'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}}
+  function b64(buf){var s='',b=new Uint8Array(buf);for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);}
+  var email=ls(KEY_EMAIL)||'', returning=!!email, vid=uuid(), openedAt=null;
+  var locked=true, totalActive=0, lastTick=0, sections=[], spent={}, inView=new Set(), lastSentActive=-1, sealed=null;
+  /* encryption: RSA-OAEP 2048 wraps a per-visit AES-GCM 256 key; only the private key holder can read events */
+  var enc=null;
+  var cryptoReady=(function(){
+    try{
+      if(!(window.crypto&&crypto.subtle))return Promise.resolve();
+      var der=Uint8Array.from(atob(PK),function(c){return c.charCodeAt(0);});
+      return crypto.subtle.importKey('spki',der,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']).then(function(pub){
+        return crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']).then(function(k){
+          return crypto.subtle.exportKey('raw',k).then(function(raw){return crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw);}).then(function(wk){enc={k:k,wk:b64(wk)};});
+        });
+      }).catch(function(){});
+    }catch(e){return Promise.resolve();}
+  })();
+  function seal(obj){
+    if(!enc)return Promise.reject(new Error('no crypto'));
+    var iv=crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},enc.k,new TextEncoder().encode(JSON.stringify(obj))).then(function(ct){return 'v1.'+enc.wk+'.'+b64(iv)+'.'+b64(ct);});
+  }
+  function post(body){
+    if(!body)return;
+    window.W40K_SENT=(window.W40K_SENT||0)+1;
+    try{if(navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,body))return;}catch(e){}
+    try{fetch(ENDPOINT,{method:'POST',body:body,keepalive:true,mode:'no-cors'});}catch(e){}
+  }
+  function setupSections(){
+    [].slice.call(document.querySelectorAll('[data-track]')).forEach(function(el){sections.push({label:el.getAttribute('data-track'),el:el,main:true});});
+    sections.forEach(function(s){spent[s.label]=0;});
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)inView.add(e.target);else inView.delete(e.target);});},{threshold:[0,0.25,0.5,0.75,1]});
+      sections.forEach(function(s){io.observe(s.el);});
+    } else sections.forEach(function(s){inView.add(s.el);});
+  }
+  function visiblePx(el){var r=el.getBoundingClientRect(),h=window.innerHeight||root.clientHeight;return Math.max(0,Math.min(r.bottom,h)-Math.max(r.top,0));}
+  function tick(){
+    var now=performance.now();
+    if(lastTick&&!locked&&document.visibilityState==='visible'){
+      var dt=Math.min((now-lastTick)/1000,5); totalActive+=dt;
+      var best=null,bestPx=0;
+      sections.forEach(function(s){
+        if(!inView.has(s.el))return;
+        var px=visiblePx(s.el);
+        if(s.main){if(px>bestPx){best=s;bestPx=px;}}
+        else{var hh=s.el.getBoundingClientRect().height||1;if(px/hh>=0.4)spent[s.label]+=dt;}
+      });
+      if(best)spent[best.label]+=dt;
+    }
+    lastTick=now;
+  }
+  function payload(kind){
+    var secs={};Object.keys(spent).forEach(function(k){if(spent[k]>=1)secs[k]=Math.round(spent[k]);});
+    return {kind:kind,visit_id:vid,email:email,returning:returning,opened_at:openedAt,sent_at:new Date().toISOString(),
+      active_seconds:Math.round(totalActive),sections:secs,user_agent:navigator.userAgent.slice(0,200),
+      referrer:(document.referrer||'').slice(0,200),screen:screen.width+'x'+screen.height,lang:navigator.language||''};
+  }
+  function send(kind,force){
+    if(!email||locked)return;
+    tick();
+    var a=Math.round(totalActive);
+    if(!force&&a===lastSentActive)return;
+    lastSentActive=a;
+    var p=payload(kind);
+    window.W40K_TRACK_LOG=(window.W40K_TRACK_LOG||[]);window.W40K_TRACK_LOG.push(p);
+    cryptoReady.then(function(){return seal(p);}).then(post).catch(function(){});
+  }
+  /* keep a sealed cumulative snapshot ready, so the close beacon can go out synchronously */
+  function refreshSnapshot(){
+    if(!email||locked||!enc)return;
+    tick();
+    seal(payload('close')).then(function(b){sealed={body:b,active:Math.round(totalActive)};}).catch(function(){});
+  }
+  var lastHide=0;
+  function onHide(){
+    if(!email||locked)return;
+    var nowMs=Date.now(); if(nowMs-lastHide<1500)return; lastHide=nowMs;
+    tick();
+    if(sealed&&sealed.active!==lastSentActive){post(sealed.body);lastSentActive=sealed.active;}
+    send('hidden');
+  }
+  function unlock(em){
+    email=em; locked=false; gate.hidden=true; root.classList.remove('w40k-locked');
+    openedAt=new Date().toISOString(); lastTick=performance.now();
+    send('open',true);
+  }
+  function lock(){locked=true;gate.hidden=false;root.classList.add('w40k-locked');setTimeout(function(){var i=gate.querySelector('input[type=email]');if(i)i.focus();},50);}
+  function valid(e){return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/.test(e);}
+  function init(){
+    setupSections();
+    var form=document.getElementById('w40k-gate-form'), err=gate.querySelector('.w40k-err');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var em=form.email.value.trim().toLowerCase();
+      if(!valid(em)){err.textContent='Please enter a valid email address.';form.email.focus();return;}
+      if(!form.consent.checked){err.textContent='Please tick the box to agree before entering.';return;}
+      err.textContent=''; ls(KEY_EMAIL,em); unlock(em);
+    });
+    if(email&&valid(email))unlock(email); else lock();
+    setInterval(tick,1000);
+    setInterval(refreshSnapshot,5000);
+    setInterval(function(){if(document.visibilityState==='visible')send('heartbeat');},HEARTBEAT_MS);
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')onHide();else lastTick=performance.now();});
+    window.addEventListener('pagehide',onHide);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body></html>
